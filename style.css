@@ -1,0 +1,281 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #0a0a0f;
+    --card: #12121a;
+    --accent: #e8ff47;
+    --accent2: #ff4787;
+    --text: #f0f0f0;
+    --muted: #555566;
+    --border: #2a2a3a;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-image: radial-gradient(ellipse at 20% 50%, #1a1a2e 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, #0d1117 0%, transparent 50%);
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+}
+
+h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 10vw, 5rem);
+    letter-spacing: 4px;
+    line-height: 1;
+    color: var(--accent);
+    text-shadow: 4px 4px 0px var(--accent2);
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+}
+
+
+/* ── Card ── */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+
+
+/* ── Screens ── */
+
+#setup-screen,
+#game-screen,
+#result-screen {
+    display: none;
+}
+
+#setup-screen.active,
+#game-screen.active,
+#result-screen.active {
+    display: block;
+}
+
+
+/* ── Form elements ── */
+
+label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+input[type="number"] {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 1.4rem;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    border-color: var(--accent);
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 3px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+}
+
+button:hover {
+    background: #d4eb30;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.quit-btn {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    margin-top: 10px;
+    padding: 10px;
+    letter-spacing: 2px;
+}
+
+.quit-btn:hover {
+    color: var(--accent2);
+    border-color: var(--accent2);
+    background: transparent;
+}
+
+
+/* ── Game screen ── */
+
+.range-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.range-badge {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.attempts-count {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.attempts-count span {
+    color: var(--accent);
+    font-size: 1rem;
+}
+
+
+/* ── Feedback box ── */
+
+.feedback {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+}
+
+.feedback.higher {
+    border-color: #ff9f47;
+    color: #ff9f47;
+    background: #ff9f4710;
+}
+
+.feedback.lower {
+    border-color: #47b8ff;
+    color: #47b8ff;
+    background: #47b8ff10;
+}
+
+
+/* ── History chips ── */
+
+.history {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    min-height: 28px;
+}
+
+.history-chip {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.history-chip.high {
+    background: #ff9f4720;
+    color: #ff9f47;
+}
+
+.history-chip.low {
+    background: #47b8ff20;
+    color: #47b8ff;
+}
+
+
+/* ── Result screen ── */
+
+.result-icon {
+    font-size: 4rem;
+    margin-bottom: 16px;
+}
+
+.result-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.result-title.win {
+    color: var(--accent);
+}
+
+.result-title.quit {
+    color: var(--muted);
+}
+
+.result-desc {
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.result-desc strong {
+    color: var(--text);
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>GUESS<br>IT</h1>
+        <p class="subtitle">Number Guessing Game</p>
+
+        <div class="card">
+
+            <!-- SETUP SCREEN -->
+            <div id="setup-screen" class="active">
+                <label for="max-input">Set Maximum Number</label>
+                <input type="number" id="max-input" placeholder="e.g. 100" min="1">
+                <button onclick="startGame()">START GAME</button>
+            </div>
+
+            <!-- GAME SCREEN -->
+            <div id="game-screen">
+                <div class="range-info">
+                    <div class="range-badge" id="range-label">Range: 1 – ?</div>
+                    <div class="attempts-count">Attempts: <span id="attempt-num">0</span></div>
+                </div>
+
+                <div class="feedback" id="feedback">
+                    <span>Enter your first guess below...</span>
+                </div>
+
+                <label for="guess-input">Your Guess</label>
+                <input type="number" id="guess-input" placeholder="Enter number..." onkeydown="if(event.key==='Enter') submitGuess()">
+                <button onclick="submitGuess()">GUESS</button>
+                <button class="quit-btn" onclick="quitGame()">QUIT GAME</button>
+
+                <div class="history" id="history"></div>
+            </div>
+
+            <!-- RESULT SCREEN -->
+            <div id="result-screen">
+                <div class="result-icon" id="result-icon">🎉</div>
+                <div class="result-title" id="result-title">YOU WIN!</div>
+                <div class="result-desc" id="result-desc"></div>
+                <button onclick="resetGame()">PLAY AGAIN</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Link JS file at the bottom of body -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
